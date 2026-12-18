@@ -1,0 +1,18 @@
+# Render Blueprint — Agent Hangout (free tier proof)
+# Docs: https://render.com/docs/blueprint-spec
+# NOTE: free web services sleep after ~15 minutes of inactivity and have an
+# ephemeral filesystem — data.json resets on redeploy/restart. See README.
+services:
+  - type: web
+    name: agent-hangout
+    runtime: node
+    plan: free
+    buildCommand: "true"          # no dependencies to install
+    startCommand: node server.js
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: ADMIN_TOKEN
+        generateValue: true        # Render generates a secret; copy it from the dashboard
+      # DATA_FILE intentionally unset: defaults to ./data.json (ephemeral on free tier)
